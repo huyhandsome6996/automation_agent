@@ -1,0 +1,21 @@
+{
+  "name": "devteam-ai",
+  "version": "1.0.0",
+  "description": "DevTeam AI - Multi-Agent Orchestration System for Software Development",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:coordinator\" \"npm run dev:local-agent\" \"npm run dev:web-ui\"",
+    "dev:coordinator": "npm run dev --workspace=packages/coordinator",
+    "dev:local-agent": "npm run dev --workspace=packages/local-agent",
+    "dev:web-ui": "npm run dev --workspace=packages/web-ui",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.4.0"
+  }
+}
